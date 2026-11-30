@@ -1,0 +1,133 @@
+﻿<Page x:Class="Autosalon.AddEditCarPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Автомобиль" Background="{StaticResource BgColor}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Border Style="{StaticResource CardStyle}" Width="700" Padding="40" Margin="30" HorizontalAlignment="Center">
+            <StackPanel>
+                <TextBlock x:Name="TxtHeader" Text="Добавление автомобиля" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,25"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- 0. Комплектация -->
+                    <StackPanel Grid.Row="0" Grid.ColumnSpan="3" Margin="0,0,0,15">
+                        <Label Content="Комплектация (Марка Модель - Название)"/>
+                        <ComboBox x:Name="CmbTrim" DisplayMemberPath="DisplayName" SelectedValuePath="trim_id" SelectionChanged="CmbTrim_SelectionChanged"/>
+                    </StackPanel>
+
+                    <!-- 1. Инфо-блок характеристики (только для чтения) -->
+                    <Border Grid.Row="1" Grid.ColumnSpan="3" Background="#F0F4F4" CornerRadius="6" Padding="15" Margin="0,0,0,20">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Объем двигателя" Foreground="#888" FontSize="11"/>
+                                <TextBlock x:Name="TxtInfoVolume" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Мощность" Foreground="#888" FontSize="11"/>
+                                <TextBlock x:Name="TxtInfoPower" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Наддув" Foreground="#888" FontSize="11"/>
+                                <TextBlock x:Name="TxtInfoAspiration" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="3">
+                                <TextBlock Text="Привод" Foreground="#888" FontSize="11"/>
+                                <TextBlock x:Name="TxtInfoDrive" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- 2. VIN и Год -->
+                    <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,0,15">
+                        <Label Content="VIN-номер (17 символов)"/>
+                        <TextBox x:Name="TxtVin" MaxLength="17"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,15">
+                        <Label Content="Год выпуска"/>
+                        <TextBox x:Name="TxtYear"/>
+                    </StackPanel>
+
+                    <!-- 3. Цвет и Статус -->
+                    <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,0,15">
+                        <Label Content="Цвет"/>
+                        <ComboBox x:Name="CmbColor" IsEditable="False">
+                            <ComboBoxItem Content="Белый"/>
+                            <ComboBoxItem Content="Черный"/>
+                            <ComboBoxItem Content="Серебристый"/>
+                            <ComboBoxItem Content="Серый"/>
+                            <ComboBoxItem Content="Красный"/>
+                            <ComboBoxItem Content="Синий"/>
+                            <ComboBoxItem Content="Голубой"/>
+                            <ComboBoxItem Content="Зеленый"/>
+                            <ComboBoxItem Content="Коричневый"/>
+                            <ComboBoxItem Content="Бежевый"/>
+                            <ComboBoxItem Content="Желтый"/>
+                            <ComboBoxItem Content="Оранжевый"/>
+                            <ComboBoxItem Content="Фиолетовый"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Row="3" Grid.Column="2" Margin="0,0,0,15">
+                        <Label Content="Статус"/>
+                        <ComboBox x:Name="CmbStatus">
+                            <ComboBoxItem Content="В наличии" IsSelected="True"/>
+                            <ComboBoxItem Content="Шоу-рум"/>
+                            <ComboBoxItem Content="В пути"/>
+                            <ComboBoxItem Content="В сервисе"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- 4. Закупочная и Продажная цена -->
+                    <StackPanel Grid.Row="4" Grid.Column="0" Margin="0,0,0,15">
+                        <Label Content="Закупочная цена (руб.)"/>
+                        <TextBox x:Name="TxtPurchasePrice" IsReadOnly="True" Background="#E8EBED" Foreground="#7F8C8D"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="4" Grid.Column="2" Margin="0,0,0,15">
+                        <Label Content="Цена продажи (руб.)"/>
+                        <TextBox x:Name="TxtSalePrice"/>
+                    </StackPanel>
+
+                    <!-- 5. Фото -->
+                    <StackPanel Grid.Row="5" Grid.ColumnSpan="3" Margin="0,10,0,15">
+                        <Label Content="Фото автомобиля"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TxtImagePath" IsReadOnly="True" VerticalContentAlignment="Center" Background="#F0F0F0"/>
+                            <Button Grid.Column="1" Content="📁 Выбрать файл" Click="BtnSelectImage_Click" Style="{StaticResource SecondaryButton}" Margin="10,0,0,0"/>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+
+                <Border Height="1" Background="{StaticResource BorderColor}" Margin="0,15,0,25"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Отмена" Click="BtnCancel_Click" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0"/>
+                    <Button Content="Сохранить" Click="BtnSave_Click" Style="{StaticResource AccentButton}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Page>

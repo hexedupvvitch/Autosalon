@@ -1,0 +1,40 @@
+﻿<Page x:Class="Autosalon.ReportsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Аналитика" Background="{StaticResource BgColor}">
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка страницы -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Аналитика продаж" FontSize="28" FontWeight="SemiBold"/>
+                <TextBlock Text="Сводные данные по маркам и наличию на складе" FontSize="14" Foreground="{StaticResource TextMuted}" Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="📄 Создать полный отчёт (PDF)" Click="BtnGeneratePdf_Click" Style="{StaticResource AccentButton}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Таблица -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}" Padding="1">
+            <DataGrid x:Name="ReportGrid">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Марка" Binding="{Binding BrandName}" Width="*"/>
+                    <DataGridTextColumn Header="Всего машин" Binding="{Binding TotalCars}" Width="150"/>
+                    <DataGridTextColumn Header="В наличии" Binding="{Binding InStockCount}" Width="150"/>
+                    <DataGridTextColumn Header="Продано" Binding="{Binding SoldCount}" Width="150"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Page>

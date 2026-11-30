@@ -1,0 +1,42 @@
+﻿<Page x:Class="Autosalon.SalesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Сделки" Background="{StaticResource BgColor}">
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка страницы -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Сделки" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource TextMain}"/>
+                <TextBlock Text="История оформленных договоров и текущие заказы" FontSize="14" Foreground="{StaticResource TextMuted}" Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <Button Grid.Column="1" Content="+ Оформить сделку" Click="SellBtn_Click" 
+                    Style="{StaticResource AccentButton}" VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- Таблица -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}" Padding="1">
+            <DataGrid x:Name="SalesDataGrid">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Код" Binding="{Binding DealId}" Width="80"/>
+                    <DataGridTextColumn Header="Дата" Binding="{Binding DealDate, StringFormat=\{0:dd.MM.yyyy\}}" Width="120"/>
+                    <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="*"/>
+                    <DataGridTextColumn Header="Менеджер" Binding="{Binding StaffName}" Width="*"/>
+                    <DataGridTextColumn Header="Сумма" Binding="{Binding TotalAmount, StringFormat={}{0:N2} ₽}" Width="150"/>
+                    <DataGridTextColumn Header="Оплата" Binding="{Binding PaymentType}" Width="120"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding DealStatus}" Width="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="83e6aa685fab4700958ebae023fd0d73" Name="Diagram1">
+        <EntityTypeShape EntityType="AutosalonProModel.Accessories" Width="1.5" PointX="9.75" PointY="24" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.CarModels" Width="1.5" PointX="5.25" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.Clients" Width="1.5" PointX="9.75" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.Countries" Width="1.5" PointX="0.75" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.DealAccessories" Width="1.5" PointX="12" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.DealItems" Width="1.5" PointX="12" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.Deals" Width="1.5" PointX="9.75" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.Deliveries" Width="1.5" PointX="7.5" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.Departments" Width="1.5" PointX="7.5" PointY="18.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.Images" Width="1.5" PointX="12" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.Interactions" Width="1.5" PointX="12" PointY="17.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.Manufacturers" Width="1.5" PointX="3" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.Roles" Width="1.5" PointX="7.5" PointY="21" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.ServiceOrders" Width="1.5" PointX="15" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.Staff" Width="1.5" PointX="9.75" PointY="18.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.Suppliers" Width="1.5" PointX="5.25" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.TestDrives" Width="1.5" PointX="12" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.TradeIns" Width="1.5" PointX="12" PointY="14.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.Trims" Width="1.5" PointX="7.5" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutosalonProModel.Vehicles" Width="1.5" PointX="9.75" PointY="7.875" IsExpanded="true" />
+        <AssociationConnector Association="AutosalonProModel.FK_DealAcc_Accessories" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_Models_Manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_Trims_Models" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_Deals_Clients" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_Interactions_Clients" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_ServiceOrders_Clients" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_TestDrives_Clients" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_Manufacturers_Countries" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_DealAcc_Deals" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_DealItems_Deals" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_DealItems_Vehicles" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_Deals_Staff" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_TradeIns_Deals" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_Deliveries_Suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_Staff_Departments" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_Images_Vehicles" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_Interactions_Staff" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_Staff_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_ServiceOrders_Staff" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_ServiceOrders_Vehicles" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_TestDrives_Staff" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_TestDrives_Vehicles" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.FK_Vehicles_Trims" ManuallyRouted="false" />
+        <AssociationConnector Association="AutosalonProModel.DeliveryItems" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

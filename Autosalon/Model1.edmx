@@ -1,0 +1,1745 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Хранилище AutosalonProModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Accessories">
+          <Key>
+            <PropertyRef Name="accessory_id" />
+          </Key>
+          <Property Name="accessory_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CarModels">
+          <Key>
+            <PropertyRef Name="model_id" />
+          </Key>
+          <Property Name="model_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="manufacturer_id" Type="int" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="body_type" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="base_price" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="class" Type="nvarchar" MaxLength="20" />
+          <Property Name="doors_count" Type="int" />
+          <Property Name="seats_count" Type="int" />
+          <Property Name="steering_position" Type="nvarchar" MaxLength="20" />
+          <Property Name="length_mm" Type="int" />
+          <Property Name="width_mm" Type="int" />
+          <Property Name="height_mm" Type="int" />
+          <Property Name="wheelbase_mm" Type="int" />
+          <Property Name="clearance_mm" Type="int" />
+          <Property Name="front_track_mm" Type="int" />
+          <Property Name="rear_track_mm" Type="int" />
+          <Property Name="trunk_min_l" Type="int" />
+          <Property Name="trunk_max_l" Type="int" />
+          <Property Name="fuel_tank_l" Type="int" />
+          <Property Name="curb_weight_kg" Type="int" />
+          <Property Name="gross_weight_kg" Type="int" />
+          <Property Name="front_suspension" Type="nvarchar" MaxLength="200" />
+          <Property Name="rear_suspension" Type="nvarchar" MaxLength="200" />
+          <Property Name="front_brakes" Type="nvarchar" MaxLength="100" />
+          <Property Name="rear_brakes" Type="nvarchar" MaxLength="100" />
+          <Property Name="tire_size" Type="nvarchar" MaxLength="50" />
+          <Property Name="wheel_size" Type="nvarchar" MaxLength="100" />
+          <Property Name="production_years" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Clients">
+          <Key>
+            <PropertyRef Name="client_id" />
+          </Key>
+          <Property Name="client_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="client_type" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="last_name" Type="nvarchar" MaxLength="50" />
+          <Property Name="first_name" Type="nvarchar" MaxLength="50" />
+          <Property Name="patronymic" Type="nvarchar" MaxLength="50" />
+          <Property Name="passport_series" Type="varchar" MaxLength="4" />
+          <Property Name="passport_number" Type="varchar" MaxLength="6" />
+          <Property Name="company_name" Type="nvarchar" MaxLength="150" />
+          <Property Name="inn" Type="varchar" MaxLength="12" />
+          <Property Name="phone" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="email" Type="nvarchar" MaxLength="100" />
+          <Property Name="address" Type="nvarchar" MaxLength="300" />
+          <Property Name="registration_date" Type="date" Nullable="false" />
+          <Property Name="status" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Countries">
+          <Key>
+            <PropertyRef Name="country_id" />
+          </Key>
+          <Property Name="country_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DealAccessories">
+          <Key>
+            <PropertyRef Name="deal_id" />
+            <PropertyRef Name="accessory_id" />
+          </Key>
+          <Property Name="deal_id" Type="int" Nullable="false" />
+          <Property Name="accessory_id" Type="int" Nullable="false" />
+          <Property Name="quantity" Type="int" Nullable="false" />
+          <Property Name="total_price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DealItems">
+          <Key>
+            <PropertyRef Name="deal_id" />
+            <PropertyRef Name="vehicle_id" />
+          </Key>
+          <Property Name="deal_id" Type="int" Nullable="false" />
+          <Property Name="vehicle_id" Type="int" Nullable="false" />
+          <Property Name="price" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Deals">
+          <Key>
+            <PropertyRef Name="deal_id" />
+          </Key>
+          <Property Name="deal_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="client_id" Type="int" Nullable="false" />
+          <Property Name="staff_id" Type="int" Nullable="false" />
+          <Property Name="deal_date" Type="date" Nullable="false" />
+          <Property Name="total_amount" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="payment_type" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="deal_status" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Deliveries">
+          <Key>
+            <PropertyRef Name="delivery_id" />
+          </Key>
+          <Property Name="delivery_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="supplier_id" Type="int" Nullable="false" />
+          <Property Name="delivery_date" Type="date" Nullable="false" />
+          <Property Name="invoice_number" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DeliveryItems">
+          <Key>
+            <PropertyRef Name="delivery_id" />
+            <PropertyRef Name="vehicle_id" />
+          </Key>
+          <Property Name="delivery_id" Type="int" Nullable="false" />
+          <Property Name="vehicle_id" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Departments">
+          <Key>
+            <PropertyRef Name="department_id" />
+          </Key>
+          <Property Name="department_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Images">
+          <Key>
+            <PropertyRef Name="image_id" />
+          </Key>
+          <Property Name="image_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="vehicle_id" Type="int" />
+          <Property Name="url" Type="nvarchar" MaxLength="300" Nullable="false" />
+          <Property Name="is_main" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Interactions">
+          <Key>
+            <PropertyRef Name="interaction_id" />
+          </Key>
+          <Property Name="interaction_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="client_id" Type="int" Nullable="false" />
+          <Property Name="staff_id" Type="int" Nullable="false" />
+          <Property Name="interaction_date" Type="datetime" Nullable="false" />
+          <Property Name="interaction_type" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="notes" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Manufacturers">
+          <Key>
+            <PropertyRef Name="manufacturer_id" />
+          </Key>
+          <Property Name="manufacturer_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="country_id" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Roles">
+          <Key>
+            <PropertyRef Name="role_id" />
+          </Key>
+          <Property Name="role_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="code" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ServiceOrders">
+          <Key>
+            <PropertyRef Name="order_id" />
+          </Key>
+          <Property Name="order_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="vehicle_id" Type="int" Nullable="false" />
+          <Property Name="client_id" Type="int" Nullable="false" />
+          <Property Name="staff_id" Type="int" Nullable="false" />
+          <Property Name="order_date" Type="datetime" Nullable="false" />
+          <Property Name="completion_date" Type="datetime" />
+          <Property Name="description" Type="nvarchar(max)" />
+          <Property Name="total_cost" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="status" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Staff">
+          <Key>
+            <PropertyRef Name="staff_id" />
+          </Key>
+          <Property Name="staff_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="department_id" Type="int" Nullable="false" />
+          <Property Name="last_name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="first_name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="patronymic" Type="nvarchar" MaxLength="50" />
+          <Property Name="position" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="phone" Type="nvarchar" MaxLength="20" />
+          <Property Name="email" Type="nvarchar" MaxLength="100" />
+          <Property Name="hire_date" Type="date" Nullable="false" />
+          <Property Name="salary" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="status" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="role_id" Type="int" Nullable="false" />
+          <Property Name="login" Type="nvarchar" MaxLength="50" />
+          <Property Name="password_plain" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Suppliers">
+          <Key>
+            <PropertyRef Name="supplier_id" />
+          </Key>
+          <Property Name="supplier_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="contact_info" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="TestDrives">
+          <Key>
+            <PropertyRef Name="test_drive_id" />
+          </Key>
+          <Property Name="test_drive_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="client_id" Type="int" Nullable="false" />
+          <Property Name="vehicle_id" Type="int" Nullable="false" />
+          <Property Name="staff_id" Type="int" Nullable="false" />
+          <Property Name="start_time" Type="datetime" Nullable="false" />
+          <Property Name="end_time" Type="datetime" />
+          <Property Name="feedback" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="TradeIns">
+          <Key>
+            <PropertyRef Name="trade_in_id" />
+          </Key>
+          <Property Name="trade_in_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="deal_id" Type="int" Nullable="false" />
+          <Property Name="vehicle_brand" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="vehicle_model" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="vehicle_year" Type="int" Nullable="false" />
+          <Property Name="vehicle_vin" Type="varchar" MaxLength="17" />
+          <Property Name="appraised_value" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Trims">
+          <Key>
+            <PropertyRef Name="trim_id" />
+          </Key>
+          <Property Name="trim_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="model_id" Type="int" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="engine_type" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="engine_volume" Type="decimal" Precision="3" Scale="1" Nullable="false" />
+          <Property Name="transmission" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="drive_type" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="price" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="engine_power_hp" Type="int" />
+          <Property Name="engine_power_kw" Type="int" />
+          <Property Name="engine_torque_nm" Type="int" />
+          <Property Name="torque_rpm" Type="nvarchar" MaxLength="50" />
+          <Property Name="engine_cylinders" Type="int" />
+          <Property Name="engine_valves" Type="int" />
+          <Property Name="engine_cylinder_layout" Type="nvarchar" MaxLength="50" />
+          <Property Name="engine_fuel_system" Type="nvarchar" MaxLength="200" />
+          <Property Name="engine_compression_ratio" Type="decimal" Precision="4" Scale="1" />
+          <Property Name="engine_bore_stroke" Type="nvarchar" MaxLength="50" />
+          <Property Name="engine_code" Type="nvarchar" MaxLength="50" />
+          <Property Name="engine_timing" Type="nvarchar" MaxLength="50" />
+          <Property Name="engine_aspiration" Type="nvarchar" MaxLength="50" />
+          <Property Name="engine_placement" Type="nvarchar" MaxLength="100" />
+          <Property Name="fuel_grade" Type="nvarchar" MaxLength="20" />
+          <Property Name="eco_class" Type="nvarchar" MaxLength="20" />
+          <Property Name="co2_emissions" Type="int" />
+          <Property Name="max_speed_kmh" Type="int" />
+          <Property Name="acceleration_0_100" Type="decimal" Precision="4" Scale="1" />
+          <Property Name="fuel_city_l" Type="decimal" Precision="4" Scale="1" />
+          <Property Name="fuel_highway_l" Type="decimal" Precision="4" Scale="1" />
+          <Property Name="fuel_combined_l" Type="decimal" Precision="4" Scale="1" />
+          <Property Name="transmission_gears" Type="int" />
+        </EntityType>
+        <EntityType Name="Vehicles">
+          <Key>
+            <PropertyRef Name="vehicle_id" />
+          </Key>
+          <Property Name="vehicle_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="vin" Type="varchar" MaxLength="17" Nullable="false" />
+          <Property Name="trim_id" Type="int" Nullable="false" />
+          <Property Name="color" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="production_year" Type="int" Nullable="false" />
+          <Property Name="mileage" Type="int" Nullable="false" />
+          <Property Name="status" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="arrival_date" Type="date" Nullable="false" />
+          <Property Name="purchase_price" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="sale_price" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="image_path" Type="nvarchar" MaxLength="300" />
+        </EntityType>
+        <Association Name="FK_DealAcc_Accessories">
+          <End Role="Accessories" Type="Self.Accessories" Multiplicity="1" />
+          <End Role="DealAccessories" Type="Self.DealAccessories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Accessories">
+              <PropertyRef Name="accessory_id" />
+            </Principal>
+            <Dependent Role="DealAccessories">
+              <PropertyRef Name="accessory_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DealAcc_Deals">
+          <End Role="Deals" Type="Self.Deals" Multiplicity="1" />
+          <End Role="DealAccessories" Type="Self.DealAccessories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Deals">
+              <PropertyRef Name="deal_id" />
+            </Principal>
+            <Dependent Role="DealAccessories">
+              <PropertyRef Name="deal_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DealItems_Deals">
+          <End Role="Deals" Type="Self.Deals" Multiplicity="1" />
+          <End Role="DealItems" Type="Self.DealItems" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Deals">
+              <PropertyRef Name="deal_id" />
+            </Principal>
+            <Dependent Role="DealItems">
+              <PropertyRef Name="deal_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DealItems_Vehicles">
+          <End Role="Vehicles" Type="Self.Vehicles" Multiplicity="1" />
+          <End Role="DealItems" Type="Self.DealItems" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vehicles">
+              <PropertyRef Name="vehicle_id" />
+            </Principal>
+            <Dependent Role="DealItems">
+              <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deals_Clients">
+          <End Role="Clients" Type="Self.Clients" Multiplicity="1" />
+          <End Role="Deals" Type="Self.Deals" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients">
+              <PropertyRef Name="client_id" />
+            </Principal>
+            <Dependent Role="Deals">
+              <PropertyRef Name="client_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deals_Staff">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="1" />
+          <End Role="Deals" Type="Self.Deals" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="staff_id" />
+            </Principal>
+            <Dependent Role="Deals">
+              <PropertyRef Name="staff_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deliveries_Suppliers">
+          <End Role="Suppliers" Type="Self.Suppliers" Multiplicity="1" />
+          <End Role="Deliveries" Type="Self.Deliveries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Suppliers">
+              <PropertyRef Name="supplier_id" />
+            </Principal>
+            <Dependent Role="Deliveries">
+              <PropertyRef Name="supplier_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DeliveryItems_Deliveries">
+          <End Role="Deliveries" Type="Self.Deliveries" Multiplicity="1" />
+          <End Role="DeliveryItems" Type="Self.DeliveryItems" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Deliveries">
+              <PropertyRef Name="delivery_id" />
+            </Principal>
+            <Dependent Role="DeliveryItems">
+              <PropertyRef Name="delivery_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DeliveryItems_Vehicles">
+          <End Role="Vehicles" Type="Self.Vehicles" Multiplicity="1" />
+          <End Role="DeliveryItems" Type="Self.DeliveryItems" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vehicles">
+              <PropertyRef Name="vehicle_id" />
+            </Principal>
+            <Dependent Role="DeliveryItems">
+              <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Images_Vehicles">
+          <End Role="Vehicles" Type="Self.Vehicles" Multiplicity="0..1" />
+          <End Role="Images" Type="Self.Images" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vehicles">
+              <PropertyRef Name="vehicle_id" />
+            </Principal>
+            <Dependent Role="Images">
+              <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Interactions_Clients">
+          <End Role="Clients" Type="Self.Clients" Multiplicity="1" />
+          <End Role="Interactions" Type="Self.Interactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients">
+              <PropertyRef Name="client_id" />
+            </Principal>
+            <Dependent Role="Interactions">
+              <PropertyRef Name="client_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Interactions_Staff">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="1" />
+          <End Role="Interactions" Type="Self.Interactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="staff_id" />
+            </Principal>
+            <Dependent Role="Interactions">
+              <PropertyRef Name="staff_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Manufacturers_Countries">
+          <End Role="Countries" Type="Self.Countries" Multiplicity="1" />
+          <End Role="Manufacturers" Type="Self.Manufacturers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Countries">
+              <PropertyRef Name="country_id" />
+            </Principal>
+            <Dependent Role="Manufacturers">
+              <PropertyRef Name="country_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Models_Manufacturers">
+          <End Role="Manufacturers" Type="Self.Manufacturers" Multiplicity="1" />
+          <End Role="CarModels" Type="Self.CarModels" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Manufacturers">
+              <PropertyRef Name="manufacturer_id" />
+            </Principal>
+            <Dependent Role="CarModels">
+              <PropertyRef Name="manufacturer_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ServiceOrders_Clients">
+          <End Role="Clients" Type="Self.Clients" Multiplicity="1" />
+          <End Role="ServiceOrders" Type="Self.ServiceOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients">
+              <PropertyRef Name="client_id" />
+            </Principal>
+            <Dependent Role="ServiceOrders">
+              <PropertyRef Name="client_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ServiceOrders_Staff">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="1" />
+          <End Role="ServiceOrders" Type="Self.ServiceOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="staff_id" />
+            </Principal>
+            <Dependent Role="ServiceOrders">
+              <PropertyRef Name="staff_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ServiceOrders_Vehicles">
+          <End Role="Vehicles" Type="Self.Vehicles" Multiplicity="1" />
+          <End Role="ServiceOrders" Type="Self.ServiceOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vehicles">
+              <PropertyRef Name="vehicle_id" />
+            </Principal>
+            <Dependent Role="ServiceOrders">
+              <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Staff_Departments">
+          <End Role="Departments" Type="Self.Departments" Multiplicity="1" />
+          <End Role="Staff" Type="Self.Staff" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Departments">
+              <PropertyRef Name="department_id" />
+            </Principal>
+            <Dependent Role="Staff">
+              <PropertyRef Name="department_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Staff_Roles">
+          <End Role="Roles" Type="Self.Roles" Multiplicity="1" />
+          <End Role="Staff" Type="Self.Staff" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="role_id" />
+            </Principal>
+            <Dependent Role="Staff">
+              <PropertyRef Name="role_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TestDrives_Clients">
+          <End Role="Clients" Type="Self.Clients" Multiplicity="1" />
+          <End Role="TestDrives" Type="Self.TestDrives" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients">
+              <PropertyRef Name="client_id" />
+            </Principal>
+            <Dependent Role="TestDrives">
+              <PropertyRef Name="client_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TestDrives_Staff">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="1" />
+          <End Role="TestDrives" Type="Self.TestDrives" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="staff_id" />
+            </Principal>
+            <Dependent Role="TestDrives">
+              <PropertyRef Name="staff_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TestDrives_Vehicles">
+          <End Role="Vehicles" Type="Self.Vehicles" Multiplicity="1" />
+          <End Role="TestDrives" Type="Self.TestDrives" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vehicles">
+              <PropertyRef Name="vehicle_id" />
+            </Principal>
+            <Dependent Role="TestDrives">
+              <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TradeIns_Deals">
+          <End Role="Deals" Type="Self.Deals" Multiplicity="1" />
+          <End Role="TradeIns" Type="Self.TradeIns" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Deals">
+              <PropertyRef Name="deal_id" />
+            </Principal>
+            <Dependent Role="TradeIns">
+              <PropertyRef Name="deal_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Trims_Models">
+          <End Role="CarModels" Type="Self.CarModels" Multiplicity="1" />
+          <End Role="Trims" Type="Self.Trims" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CarModels">
+              <PropertyRef Name="model_id" />
+            </Principal>
+            <Dependent Role="Trims">
+              <PropertyRef Name="model_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Vehicles_Trims">
+          <End Role="Trims" Type="Self.Trims" Multiplicity="1" />
+          <End Role="Vehicles" Type="Self.Vehicles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Trims">
+              <PropertyRef Name="trim_id" />
+            </Principal>
+            <Dependent Role="Vehicles">
+              <PropertyRef Name="trim_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище AutosalonProModelContainer">
+          <EntitySet Name="Accessories" EntityType="Self.Accessories" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CarModels" EntityType="Self.CarModels" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Clients" EntityType="Self.Clients" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Countries" EntityType="Self.Countries" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DealAccessories" EntityType="Self.DealAccessories" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DealItems" EntityType="Self.DealItems" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Deals" EntityType="Self.Deals" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Deliveries" EntityType="Self.Deliveries" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DeliveryItems" EntityType="Self.DeliveryItems" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Departments" EntityType="Self.Departments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Images" EntityType="Self.Images" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Interactions" EntityType="Self.Interactions" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Manufacturers" EntityType="Self.Manufacturers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ServiceOrders" EntityType="Self.ServiceOrders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Staff" EntityType="Self.Staff" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Suppliers" EntityType="Self.Suppliers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TestDrives" EntityType="Self.TestDrives" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TradeIns" EntityType="Self.TradeIns" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Trims" EntityType="Self.Trims" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Vehicles" EntityType="Self.Vehicles" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_DealAcc_Accessories" Association="Self.FK_DealAcc_Accessories">
+            <End Role="Accessories" EntitySet="Accessories" />
+            <End Role="DealAccessories" EntitySet="DealAccessories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DealAcc_Deals" Association="Self.FK_DealAcc_Deals">
+            <End Role="Deals" EntitySet="Deals" />
+            <End Role="DealAccessories" EntitySet="DealAccessories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DealItems_Deals" Association="Self.FK_DealItems_Deals">
+            <End Role="Deals" EntitySet="Deals" />
+            <End Role="DealItems" EntitySet="DealItems" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DealItems_Vehicles" Association="Self.FK_DealItems_Vehicles">
+            <End Role="Vehicles" EntitySet="Vehicles" />
+            <End Role="DealItems" EntitySet="DealItems" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deals_Clients" Association="Self.FK_Deals_Clients">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="Deals" EntitySet="Deals" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deals_Staff" Association="Self.FK_Deals_Staff">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="Deals" EntitySet="Deals" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deliveries_Suppliers" Association="Self.FK_Deliveries_Suppliers">
+            <End Role="Suppliers" EntitySet="Suppliers" />
+            <End Role="Deliveries" EntitySet="Deliveries" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DeliveryItems_Deliveries" Association="Self.FK_DeliveryItems_Deliveries">
+            <End Role="Deliveries" EntitySet="Deliveries" />
+            <End Role="DeliveryItems" EntitySet="DeliveryItems" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DeliveryItems_Vehicles" Association="Self.FK_DeliveryItems_Vehicles">
+            <End Role="Vehicles" EntitySet="Vehicles" />
+            <End Role="DeliveryItems" EntitySet="DeliveryItems" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Images_Vehicles" Association="Self.FK_Images_Vehicles">
+            <End Role="Vehicles" EntitySet="Vehicles" />
+            <End Role="Images" EntitySet="Images" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Interactions_Clients" Association="Self.FK_Interactions_Clients">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="Interactions" EntitySet="Interactions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Interactions_Staff" Association="Self.FK_Interactions_Staff">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="Interactions" EntitySet="Interactions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Manufacturers_Countries" Association="Self.FK_Manufacturers_Countries">
+            <End Role="Countries" EntitySet="Countries" />
+            <End Role="Manufacturers" EntitySet="Manufacturers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Models_Manufacturers" Association="Self.FK_Models_Manufacturers">
+            <End Role="Manufacturers" EntitySet="Manufacturers" />
+            <End Role="CarModels" EntitySet="CarModels" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ServiceOrders_Clients" Association="Self.FK_ServiceOrders_Clients">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="ServiceOrders" EntitySet="ServiceOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ServiceOrders_Staff" Association="Self.FK_ServiceOrders_Staff">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="ServiceOrders" EntitySet="ServiceOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ServiceOrders_Vehicles" Association="Self.FK_ServiceOrders_Vehicles">
+            <End Role="Vehicles" EntitySet="Vehicles" />
+            <End Role="ServiceOrders" EntitySet="ServiceOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Staff_Departments" Association="Self.FK_Staff_Departments">
+            <End Role="Departments" EntitySet="Departments" />
+            <End Role="Staff" EntitySet="Staff" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Staff_Roles" Association="Self.FK_Staff_Roles">
+            <End Role="Roles" EntitySet="Roles" />
+            <End Role="Staff" EntitySet="Staff" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TestDrives_Clients" Association="Self.FK_TestDrives_Clients">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="TestDrives" EntitySet="TestDrives" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TestDrives_Staff" Association="Self.FK_TestDrives_Staff">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="TestDrives" EntitySet="TestDrives" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TestDrives_Vehicles" Association="Self.FK_TestDrives_Vehicles">
+            <End Role="Vehicles" EntitySet="Vehicles" />
+            <End Role="TestDrives" EntitySet="TestDrives" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TradeIns_Deals" Association="Self.FK_TradeIns_Deals">
+            <End Role="Deals" EntitySet="Deals" />
+            <End Role="TradeIns" EntitySet="TradeIns" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Trims_Models" Association="Self.FK_Trims_Models">
+            <End Role="CarModels" EntitySet="CarModels" />
+            <End Role="Trims" EntitySet="Trims" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Vehicles_Trims" Association="Self.FK_Vehicles_Trims">
+            <End Role="Trims" EntitySet="Trims" />
+            <End Role="Vehicles" EntitySet="Vehicles" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AutosalonProModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Accessories">
+          <Key>
+            <PropertyRef Name="accessory_id" />
+          </Key>
+          <Property Name="accessory_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="DealAccessories" Relationship="Self.FK_DealAcc_Accessories" FromRole="Accessories" ToRole="DealAccessories" />
+        </EntityType>
+        <EntityType Name="CarModels">
+          <Key>
+            <PropertyRef Name="model_id" />
+          </Key>
+          <Property Name="model_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="manufacturer_id" Type="Int32" Nullable="false" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="body_type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="base_price" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="class" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="doors_count" Type="Int32" />
+          <Property Name="seats_count" Type="Int32" />
+          <Property Name="steering_position" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="length_mm" Type="Int32" />
+          <Property Name="width_mm" Type="Int32" />
+          <Property Name="height_mm" Type="Int32" />
+          <Property Name="wheelbase_mm" Type="Int32" />
+          <Property Name="clearance_mm" Type="Int32" />
+          <Property Name="front_track_mm" Type="Int32" />
+          <Property Name="rear_track_mm" Type="Int32" />
+          <Property Name="trunk_min_l" Type="Int32" />
+          <Property Name="trunk_max_l" Type="Int32" />
+          <Property Name="fuel_tank_l" Type="Int32" />
+          <Property Name="curb_weight_kg" Type="Int32" />
+          <Property Name="gross_weight_kg" Type="Int32" />
+          <Property Name="front_suspension" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="rear_suspension" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="front_brakes" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="rear_brakes" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="tire_size" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="wheel_size" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="production_years" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Manufacturers" Relationship="Self.FK_Models_Manufacturers" FromRole="CarModels" ToRole="Manufacturers" />
+          <NavigationProperty Name="Trims" Relationship="Self.FK_Trims_Models" FromRole="CarModels" ToRole="Trims" />
+        </EntityType>
+        <EntityType Name="Clients">
+          <Key>
+            <PropertyRef Name="client_id" />
+          </Key>
+          <Property Name="client_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="client_type" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="last_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="first_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="patronymic" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="passport_series" Type="String" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="passport_number" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="company_name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="inn" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="address" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="registration_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Deals" Relationship="Self.FK_Deals_Clients" FromRole="Clients" ToRole="Deals" />
+          <NavigationProperty Name="Interactions" Relationship="Self.FK_Interactions_Clients" FromRole="Clients" ToRole="Interactions" />
+          <NavigationProperty Name="ServiceOrders" Relationship="Self.FK_ServiceOrders_Clients" FromRole="Clients" ToRole="ServiceOrders" />
+          <NavigationProperty Name="TestDrives" Relationship="Self.FK_TestDrives_Clients" FromRole="Clients" ToRole="TestDrives" />
+        </EntityType>
+        <EntityType Name="Countries">
+          <Key>
+            <PropertyRef Name="country_id" />
+          </Key>
+          <Property Name="country_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Manufacturers" Relationship="Self.FK_Manufacturers_Countries" FromRole="Countries" ToRole="Manufacturers" />
+        </EntityType>
+        <EntityType Name="DealAccessories">
+          <Key>
+            <PropertyRef Name="deal_id" />
+            <PropertyRef Name="accessory_id" />
+          </Key>
+          <Property Name="deal_id" Type="Int32" Nullable="false" />
+          <Property Name="accessory_id" Type="Int32" Nullable="false" />
+          <Property Name="quantity" Type="Int32" Nullable="false" />
+          <Property Name="total_price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="Accessories" Relationship="Self.FK_DealAcc_Accessories" FromRole="DealAccessories" ToRole="Accessories" />
+          <NavigationProperty Name="Deals" Relationship="Self.FK_DealAcc_Deals" FromRole="DealAccessories" ToRole="Deals" />
+        </EntityType>
+        <EntityType Name="DealItems">
+          <Key>
+            <PropertyRef Name="deal_id" />
+            <PropertyRef Name="vehicle_id" />
+          </Key>
+          <Property Name="deal_id" Type="Int32" Nullable="false" />
+          <Property Name="vehicle_id" Type="Int32" Nullable="false" />
+          <Property Name="price" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <NavigationProperty Name="Deals" Relationship="Self.FK_DealItems_Deals" FromRole="DealItems" ToRole="Deals" />
+          <NavigationProperty Name="Vehicles" Relationship="Self.FK_DealItems_Vehicles" FromRole="DealItems" ToRole="Vehicles" />
+        </EntityType>
+        <EntityType Name="Deals">
+          <Key>
+            <PropertyRef Name="deal_id" />
+          </Key>
+          <Property Name="deal_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="client_id" Type="Int32" Nullable="false" />
+          <Property Name="staff_id" Type="Int32" Nullable="false" />
+          <Property Name="deal_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="total_amount" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="payment_type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="deal_status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Clients" Relationship="Self.FK_Deals_Clients" FromRole="Deals" ToRole="Clients" />
+          <NavigationProperty Name="DealAccessories" Relationship="Self.FK_DealAcc_Deals" FromRole="Deals" ToRole="DealAccessories" />
+          <NavigationProperty Name="DealItems" Relationship="Self.FK_DealItems_Deals" FromRole="Deals" ToRole="DealItems" />
+          <NavigationProperty Name="Staff" Relationship="Self.FK_Deals_Staff" FromRole="Deals" ToRole="Staff" />
+          <NavigationProperty Name="TradeIns" Relationship="Self.FK_TradeIns_Deals" FromRole="Deals" ToRole="TradeIns" />
+        </EntityType>
+        <EntityType Name="Deliveries">
+          <Key>
+            <PropertyRef Name="delivery_id" />
+          </Key>
+          <Property Name="delivery_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="supplier_id" Type="Int32" Nullable="false" />
+          <Property Name="delivery_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="invoice_number" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Suppliers" Relationship="Self.FK_Deliveries_Suppliers" FromRole="Deliveries" ToRole="Suppliers" />
+          <NavigationProperty Name="Vehicles" Relationship="Self.DeliveryItems" FromRole="Deliveries" ToRole="Vehicles" />
+        </EntityType>
+        <EntityType Name="Departments">
+          <Key>
+            <PropertyRef Name="department_id" />
+          </Key>
+          <Property Name="department_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Staff" Relationship="Self.FK_Staff_Departments" FromRole="Departments" ToRole="Staff" />
+        </EntityType>
+        <EntityType Name="Images">
+          <Key>
+            <PropertyRef Name="image_id" />
+          </Key>
+          <Property Name="image_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="vehicle_id" Type="Int32" />
+          <Property Name="url" Type="String" MaxLength="300" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="is_main" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Vehicles" Relationship="Self.FK_Images_Vehicles" FromRole="Images" ToRole="Vehicles" />
+        </EntityType>
+        <EntityType Name="Interactions">
+          <Key>
+            <PropertyRef Name="interaction_id" />
+          </Key>
+          <Property Name="interaction_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="client_id" Type="Int32" Nullable="false" />
+          <Property Name="staff_id" Type="Int32" Nullable="false" />
+          <Property Name="interaction_date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="interaction_type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Clients" Relationship="Self.FK_Interactions_Clients" FromRole="Interactions" ToRole="Clients" />
+          <NavigationProperty Name="Staff" Relationship="Self.FK_Interactions_Staff" FromRole="Interactions" ToRole="Staff" />
+        </EntityType>
+        <EntityType Name="Manufacturers">
+          <Key>
+            <PropertyRef Name="manufacturer_id" />
+          </Key>
+          <Property Name="manufacturer_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="country_id" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CarModels" Relationship="Self.FK_Models_Manufacturers" FromRole="Manufacturers" ToRole="CarModels" />
+          <NavigationProperty Name="Countries" Relationship="Self.FK_Manufacturers_Countries" FromRole="Manufacturers" ToRole="Countries" />
+        </EntityType>
+        <EntityType Name="Roles">
+          <Key>
+            <PropertyRef Name="role_id" />
+          </Key>
+          <Property Name="role_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="code" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Staff" Relationship="Self.FK_Staff_Roles" FromRole="Roles" ToRole="Staff" />
+        </EntityType>
+        <EntityType Name="ServiceOrders">
+          <Key>
+            <PropertyRef Name="order_id" />
+          </Key>
+          <Property Name="order_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="vehicle_id" Type="Int32" Nullable="false" />
+          <Property Name="client_id" Type="Int32" Nullable="false" />
+          <Property Name="staff_id" Type="Int32" Nullable="false" />
+          <Property Name="order_date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="completion_date" Type="DateTime" Precision="3" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="total_cost" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Clients" Relationship="Self.FK_ServiceOrders_Clients" FromRole="ServiceOrders" ToRole="Clients" />
+          <NavigationProperty Name="Staff" Relationship="Self.FK_ServiceOrders_Staff" FromRole="ServiceOrders" ToRole="Staff" />
+          <NavigationProperty Name="Vehicles" Relationship="Self.FK_ServiceOrders_Vehicles" FromRole="ServiceOrders" ToRole="Vehicles" />
+        </EntityType>
+        <EntityType Name="Staff">
+          <Key>
+            <PropertyRef Name="staff_id" />
+          </Key>
+          <Property Name="staff_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="department_id" Type="Int32" Nullable="false" />
+          <Property Name="last_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="first_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="patronymic" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="position" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="hire_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="salary" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="role_id" Type="Int32" Nullable="false" />
+          <Property Name="login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="password_plain" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Deals" Relationship="Self.FK_Deals_Staff" FromRole="Staff" ToRole="Deals" />
+          <NavigationProperty Name="Departments" Relationship="Self.FK_Staff_Departments" FromRole="Staff" ToRole="Departments" />
+          <NavigationProperty Name="Interactions" Relationship="Self.FK_Interactions_Staff" FromRole="Staff" ToRole="Interactions" />
+          <NavigationProperty Name="Roles" Relationship="Self.FK_Staff_Roles" FromRole="Staff" ToRole="Roles" />
+          <NavigationProperty Name="ServiceOrders" Relationship="Self.FK_ServiceOrders_Staff" FromRole="Staff" ToRole="ServiceOrders" />
+          <NavigationProperty Name="TestDrives" Relationship="Self.FK_TestDrives_Staff" FromRole="Staff" ToRole="TestDrives" />
+        </EntityType>
+        <EntityType Name="Suppliers">
+          <Key>
+            <PropertyRef Name="supplier_id" />
+          </Key>
+          <Property Name="supplier_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="contact_info" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Deliveries" Relationship="Self.FK_Deliveries_Suppliers" FromRole="Suppliers" ToRole="Deliveries" />
+        </EntityType>
+        <EntityType Name="TestDrives">
+          <Key>
+            <PropertyRef Name="test_drive_id" />
+          </Key>
+          <Property Name="test_drive_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="client_id" Type="Int32" Nullable="false" />
+          <Property Name="vehicle_id" Type="Int32" Nullable="false" />
+          <Property Name="staff_id" Type="Int32" Nullable="false" />
+          <Property Name="start_time" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="end_time" Type="DateTime" Precision="3" />
+          <Property Name="feedback" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Clients" Relationship="Self.FK_TestDrives_Clients" FromRole="TestDrives" ToRole="Clients" />
+          <NavigationProperty Name="Staff" Relationship="Self.FK_TestDrives_Staff" FromRole="TestDrives" ToRole="Staff" />
+          <NavigationProperty Name="Vehicles" Relationship="Self.FK_TestDrives_Vehicles" FromRole="TestDrives" ToRole="Vehicles" />
+        </EntityType>
+        <EntityType Name="TradeIns">
+          <Key>
+            <PropertyRef Name="trade_in_id" />
+          </Key>
+          <Property Name="trade_in_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="deal_id" Type="Int32" Nullable="false" />
+          <Property Name="vehicle_brand" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="vehicle_model" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="vehicle_year" Type="Int32" Nullable="false" />
+          <Property Name="vehicle_vin" Type="String" MaxLength="17" FixedLength="false" Unicode="false" />
+          <Property Name="appraised_value" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <NavigationProperty Name="Deals" Relationship="Self.FK_TradeIns_Deals" FromRole="TradeIns" ToRole="Deals" />
+        </EntityType>
+        <EntityType Name="Trims">
+          <Key>
+            <PropertyRef Name="trim_id" />
+          </Key>
+          <Property Name="trim_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="model_id" Type="Int32" Nullable="false" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="engine_type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="engine_volume" Type="Decimal" Precision="3" Scale="1" Nullable="false" />
+          <Property Name="transmission" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="drive_type" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="price" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="engine_power_hp" Type="Int32" />
+          <Property Name="engine_power_kw" Type="Int32" />
+          <Property Name="engine_torque_nm" Type="Int32" />
+          <Property Name="torque_rpm" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="engine_cylinders" Type="Int32" />
+          <Property Name="engine_valves" Type="Int32" />
+          <Property Name="engine_cylinder_layout" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="engine_fuel_system" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="engine_compression_ratio" Type="Decimal" Precision="4" Scale="1" />
+          <Property Name="engine_bore_stroke" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="engine_code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="engine_timing" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="engine_aspiration" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="engine_placement" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="fuel_grade" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="eco_class" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="co2_emissions" Type="Int32" />
+          <Property Name="max_speed_kmh" Type="Int32" />
+          <Property Name="acceleration_0_100" Type="Decimal" Precision="4" Scale="1" />
+          <Property Name="fuel_city_l" Type="Decimal" Precision="4" Scale="1" />
+          <Property Name="fuel_highway_l" Type="Decimal" Precision="4" Scale="1" />
+          <Property Name="fuel_combined_l" Type="Decimal" Precision="4" Scale="1" />
+          <Property Name="transmission_gears" Type="Int32" />
+          <NavigationProperty Name="CarModels" Relationship="Self.FK_Trims_Models" FromRole="Trims" ToRole="CarModels" />
+          <NavigationProperty Name="Vehicles" Relationship="Self.FK_Vehicles_Trims" FromRole="Trims" ToRole="Vehicles" />
+        </EntityType>
+        <EntityType Name="Vehicles">
+          <Key>
+            <PropertyRef Name="vehicle_id" />
+          </Key>
+          <Property Name="vehicle_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="vin" Type="String" MaxLength="17" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="trim_id" Type="Int32" Nullable="false" />
+          <Property Name="color" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="production_year" Type="Int32" Nullable="false" />
+          <Property Name="mileage" Type="Int32" Nullable="false" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="arrival_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="purchase_price" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <NavigationProperty Name="DealItems" Relationship="Self.FK_DealItems_Vehicles" FromRole="Vehicles" ToRole="DealItems" />
+          <NavigationProperty Name="Images" Relationship="Self.FK_Images_Vehicles" FromRole="Vehicles" ToRole="Images" />
+          <NavigationProperty Name="ServiceOrders" Relationship="Self.FK_ServiceOrders_Vehicles" FromRole="Vehicles" ToRole="ServiceOrders" />
+          <NavigationProperty Name="TestDrives" Relationship="Self.FK_TestDrives_Vehicles" FromRole="Vehicles" ToRole="TestDrives" />
+          <NavigationProperty Name="Trims" Relationship="Self.FK_Vehicles_Trims" FromRole="Vehicles" ToRole="Trims" />
+          <NavigationProperty Name="Deliveries" Relationship="Self.DeliveryItems" FromRole="Vehicles" ToRole="Deliveries" />
+          <Property Name="sale_price" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="image_path" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_DealAcc_Accessories">
+          <End Role="Accessories" Type="Self.Accessories" Multiplicity="1" />
+          <End Role="DealAccessories" Type="Self.DealAccessories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Accessories">
+              <PropertyRef Name="accessory_id" />
+            </Principal>
+            <Dependent Role="DealAccessories">
+              <PropertyRef Name="accessory_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Models_Manufacturers">
+          <End Role="Manufacturers" Type="Self.Manufacturers" Multiplicity="1" />
+          <End Role="CarModels" Type="Self.CarModels" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Manufacturers">
+              <PropertyRef Name="manufacturer_id" />
+            </Principal>
+            <Dependent Role="CarModels">
+              <PropertyRef Name="manufacturer_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Trims_Models">
+          <End Role="CarModels" Type="Self.CarModels" Multiplicity="1" />
+          <End Role="Trims" Type="Self.Trims" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CarModels">
+              <PropertyRef Name="model_id" />
+            </Principal>
+            <Dependent Role="Trims">
+              <PropertyRef Name="model_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deals_Clients">
+          <End Role="Clients" Type="Self.Clients" Multiplicity="1" />
+          <End Role="Deals" Type="Self.Deals" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients">
+              <PropertyRef Name="client_id" />
+            </Principal>
+            <Dependent Role="Deals">
+              <PropertyRef Name="client_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Interactions_Clients">
+          <End Role="Clients" Type="Self.Clients" Multiplicity="1" />
+          <End Role="Interactions" Type="Self.Interactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients">
+              <PropertyRef Name="client_id" />
+            </Principal>
+            <Dependent Role="Interactions">
+              <PropertyRef Name="client_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ServiceOrders_Clients">
+          <End Role="Clients" Type="Self.Clients" Multiplicity="1" />
+          <End Role="ServiceOrders" Type="Self.ServiceOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients">
+              <PropertyRef Name="client_id" />
+            </Principal>
+            <Dependent Role="ServiceOrders">
+              <PropertyRef Name="client_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TestDrives_Clients">
+          <End Role="Clients" Type="Self.Clients" Multiplicity="1" />
+          <End Role="TestDrives" Type="Self.TestDrives" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients">
+              <PropertyRef Name="client_id" />
+            </Principal>
+            <Dependent Role="TestDrives">
+              <PropertyRef Name="client_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Manufacturers_Countries">
+          <End Role="Countries" Type="Self.Countries" Multiplicity="1" />
+          <End Role="Manufacturers" Type="Self.Manufacturers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Countries">
+              <PropertyRef Name="country_id" />
+            </Principal>
+            <Dependent Role="Manufacturers">
+              <PropertyRef Name="country_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DealAcc_Deals">
+          <End Role="Deals" Type="Self.Deals" Multiplicity="1" />
+          <End Role="DealAccessories" Type="Self.DealAccessories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Deals">
+              <PropertyRef Name="deal_id" />
+            </Principal>
+            <Dependent Role="DealAccessories">
+              <PropertyRef Name="deal_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DealItems_Deals">
+          <End Role="Deals" Type="Self.Deals" Multiplicity="1" />
+          <End Role="DealItems" Type="Self.DealItems" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Deals">
+              <PropertyRef Name="deal_id" />
+            </Principal>
+            <Dependent Role="DealItems">
+              <PropertyRef Name="deal_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DealItems_Vehicles">
+          <End Role="Vehicles" Type="Self.Vehicles" Multiplicity="1" />
+          <End Role="DealItems" Type="Self.DealItems" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vehicles">
+              <PropertyRef Name="vehicle_id" />
+            </Principal>
+            <Dependent Role="DealItems">
+              <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deals_Staff">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="1" />
+          <End Role="Deals" Type="Self.Deals" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="staff_id" />
+            </Principal>
+            <Dependent Role="Deals">
+              <PropertyRef Name="staff_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TradeIns_Deals">
+          <End Role="Deals" Type="Self.Deals" Multiplicity="1" />
+          <End Role="TradeIns" Type="Self.TradeIns" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Deals">
+              <PropertyRef Name="deal_id" />
+            </Principal>
+            <Dependent Role="TradeIns">
+              <PropertyRef Name="deal_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deliveries_Suppliers">
+          <End Role="Suppliers" Type="Self.Suppliers" Multiplicity="1" />
+          <End Role="Deliveries" Type="Self.Deliveries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Suppliers">
+              <PropertyRef Name="supplier_id" />
+            </Principal>
+            <Dependent Role="Deliveries">
+              <PropertyRef Name="supplier_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Staff_Departments">
+          <End Role="Departments" Type="Self.Departments" Multiplicity="1" />
+          <End Role="Staff" Type="Self.Staff" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Departments">
+              <PropertyRef Name="department_id" />
+            </Principal>
+            <Dependent Role="Staff">
+              <PropertyRef Name="department_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Images_Vehicles">
+          <End Role="Vehicles" Type="Self.Vehicles" Multiplicity="0..1" />
+          <End Role="Images" Type="Self.Images" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vehicles">
+              <PropertyRef Name="vehicle_id" />
+            </Principal>
+            <Dependent Role="Images">
+              <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Interactions_Staff">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="1" />
+          <End Role="Interactions" Type="Self.Interactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="staff_id" />
+            </Principal>
+            <Dependent Role="Interactions">
+              <PropertyRef Name="staff_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Staff_Roles">
+          <End Role="Roles" Type="Self.Roles" Multiplicity="1" />
+          <End Role="Staff" Type="Self.Staff" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="role_id" />
+            </Principal>
+            <Dependent Role="Staff">
+              <PropertyRef Name="role_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ServiceOrders_Staff">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="1" />
+          <End Role="ServiceOrders" Type="Self.ServiceOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="staff_id" />
+            </Principal>
+            <Dependent Role="ServiceOrders">
+              <PropertyRef Name="staff_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ServiceOrders_Vehicles">
+          <End Role="Vehicles" Type="Self.Vehicles" Multiplicity="1" />
+          <End Role="ServiceOrders" Type="Self.ServiceOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vehicles">
+              <PropertyRef Name="vehicle_id" />
+            </Principal>
+            <Dependent Role="ServiceOrders">
+              <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TestDrives_Staff">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="1" />
+          <End Role="TestDrives" Type="Self.TestDrives" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="staff_id" />
+            </Principal>
+            <Dependent Role="TestDrives">
+              <PropertyRef Name="staff_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TestDrives_Vehicles">
+          <End Role="Vehicles" Type="Self.Vehicles" Multiplicity="1" />
+          <End Role="TestDrives" Type="Self.TestDrives" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vehicles">
+              <PropertyRef Name="vehicle_id" />
+            </Principal>
+            <Dependent Role="TestDrives">
+              <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Vehicles_Trims">
+          <End Role="Trims" Type="Self.Trims" Multiplicity="1" />
+          <End Role="Vehicles" Type="Self.Vehicles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Trims">
+              <PropertyRef Name="trim_id" />
+            </Principal>
+            <Dependent Role="Vehicles">
+              <PropertyRef Name="trim_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="DeliveryItems">
+          <End Role="Deliveries" Type="Self.Deliveries" Multiplicity="*" />
+          <End Role="Vehicles" Type="Self.Vehicles" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="AutosalonProEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Accessories" EntityType="Self.Accessories" />
+          <EntitySet Name="CarModels" EntityType="Self.CarModels" />
+          <EntitySet Name="Clients" EntityType="Self.Clients" />
+          <EntitySet Name="Countries" EntityType="Self.Countries" />
+          <EntitySet Name="DealAccessories" EntityType="Self.DealAccessories" />
+          <EntitySet Name="DealItems" EntityType="Self.DealItems" />
+          <EntitySet Name="Deals" EntityType="Self.Deals" />
+          <EntitySet Name="Deliveries" EntityType="Self.Deliveries" />
+          <EntitySet Name="Departments" EntityType="Self.Departments" />
+          <EntitySet Name="Images" EntityType="Self.Images" />
+          <EntitySet Name="Interactions" EntityType="Self.Interactions" />
+          <EntitySet Name="Manufacturers" EntityType="Self.Manufacturers" />
+          <EntitySet Name="Roles" EntityType="Self.Roles" />
+          <EntitySet Name="ServiceOrders" EntityType="Self.ServiceOrders" />
+          <EntitySet Name="Staff" EntityType="Self.Staff" />
+          <EntitySet Name="Suppliers" EntityType="Self.Suppliers" />
+          <EntitySet Name="TestDrives" EntityType="Self.TestDrives" />
+          <EntitySet Name="TradeIns" EntityType="Self.TradeIns" />
+          <EntitySet Name="Trims" EntityType="Self.Trims" />
+          <EntitySet Name="Vehicles" EntityType="Self.Vehicles" />
+          <AssociationSet Name="FK_DealAcc_Accessories" Association="Self.FK_DealAcc_Accessories">
+            <End Role="Accessories" EntitySet="Accessories" />
+            <End Role="DealAccessories" EntitySet="DealAccessories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Models_Manufacturers" Association="Self.FK_Models_Manufacturers">
+            <End Role="Manufacturers" EntitySet="Manufacturers" />
+            <End Role="CarModels" EntitySet="CarModels" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Trims_Models" Association="Self.FK_Trims_Models">
+            <End Role="CarModels" EntitySet="CarModels" />
+            <End Role="Trims" EntitySet="Trims" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deals_Clients" Association="Self.FK_Deals_Clients">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="Deals" EntitySet="Deals" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Interactions_Clients" Association="Self.FK_Interactions_Clients">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="Interactions" EntitySet="Interactions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ServiceOrders_Clients" Association="Self.FK_ServiceOrders_Clients">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="ServiceOrders" EntitySet="ServiceOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TestDrives_Clients" Association="Self.FK_TestDrives_Clients">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="TestDrives" EntitySet="TestDrives" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Manufacturers_Countries" Association="Self.FK_Manufacturers_Countries">
+            <End Role="Countries" EntitySet="Countries" />
+            <End Role="Manufacturers" EntitySet="Manufacturers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DealAcc_Deals" Association="Self.FK_DealAcc_Deals">
+            <End Role="Deals" EntitySet="Deals" />
+            <End Role="DealAccessories" EntitySet="DealAccessories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DealItems_Deals" Association="Self.FK_DealItems_Deals">
+            <End Role="Deals" EntitySet="Deals" />
+            <End Role="DealItems" EntitySet="DealItems" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DealItems_Vehicles" Association="Self.FK_DealItems_Vehicles">
+            <End Role="Vehicles" EntitySet="Vehicles" />
+            <End Role="DealItems" EntitySet="DealItems" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deals_Staff" Association="Self.FK_Deals_Staff">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="Deals" EntitySet="Deals" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TradeIns_Deals" Association="Self.FK_TradeIns_Deals">
+            <End Role="Deals" EntitySet="Deals" />
+            <End Role="TradeIns" EntitySet="TradeIns" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deliveries_Suppliers" Association="Self.FK_Deliveries_Suppliers">
+            <End Role="Suppliers" EntitySet="Suppliers" />
+            <End Role="Deliveries" EntitySet="Deliveries" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Staff_Departments" Association="Self.FK_Staff_Departments">
+            <End Role="Departments" EntitySet="Departments" />
+            <End Role="Staff" EntitySet="Staff" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Images_Vehicles" Association="Self.FK_Images_Vehicles">
+            <End Role="Vehicles" EntitySet="Vehicles" />
+            <End Role="Images" EntitySet="Images" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Interactions_Staff" Association="Self.FK_Interactions_Staff">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="Interactions" EntitySet="Interactions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Staff_Roles" Association="Self.FK_Staff_Roles">
+            <End Role="Roles" EntitySet="Roles" />
+            <End Role="Staff" EntitySet="Staff" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ServiceOrders_Staff" Association="Self.FK_ServiceOrders_Staff">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="ServiceOrders" EntitySet="ServiceOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ServiceOrders_Vehicles" Association="Self.FK_ServiceOrders_Vehicles">
+            <End Role="Vehicles" EntitySet="Vehicles" />
+            <End Role="ServiceOrders" EntitySet="ServiceOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TestDrives_Staff" Association="Self.FK_TestDrives_Staff">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="TestDrives" EntitySet="TestDrives" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TestDrives_Vehicles" Association="Self.FK_TestDrives_Vehicles">
+            <End Role="Vehicles" EntitySet="Vehicles" />
+            <End Role="TestDrives" EntitySet="TestDrives" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Vehicles_Trims" Association="Self.FK_Vehicles_Trims">
+            <End Role="Trims" EntitySet="Trims" />
+            <End Role="Vehicles" EntitySet="Vehicles" />
+          </AssociationSet>
+          <AssociationSet Name="DeliveryItems" Association="Self.DeliveryItems">
+            <End Role="Deliveries" EntitySet="Deliveries" />
+            <End Role="Vehicles" EntitySet="Vehicles" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище AutosalonProModelContainer" CdmEntityContainer="AutosalonProEntities1">
+          <EntitySetMapping Name="Accessories">
+            <EntityTypeMapping TypeName="AutosalonProModel.Accessories">
+              <MappingFragment StoreEntitySet="Accessories">
+                <ScalarProperty Name="accessory_id" ColumnName="accessory_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="price" ColumnName="price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CarModels">
+            <EntityTypeMapping TypeName="AutosalonProModel.CarModels">
+              <MappingFragment StoreEntitySet="CarModels">
+                <ScalarProperty Name="model_id" ColumnName="model_id" />
+                <ScalarProperty Name="manufacturer_id" ColumnName="manufacturer_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="body_type" ColumnName="body_type" />
+                <ScalarProperty Name="base_price" ColumnName="base_price" />
+                <ScalarProperty Name="class" ColumnName="class" />
+                <ScalarProperty Name="doors_count" ColumnName="doors_count" />
+                <ScalarProperty Name="seats_count" ColumnName="seats_count" />
+                <ScalarProperty Name="steering_position" ColumnName="steering_position" />
+                <ScalarProperty Name="length_mm" ColumnName="length_mm" />
+                <ScalarProperty Name="width_mm" ColumnName="width_mm" />
+                <ScalarProperty Name="height_mm" ColumnName="height_mm" />
+                <ScalarProperty Name="wheelbase_mm" ColumnName="wheelbase_mm" />
+                <ScalarProperty Name="clearance_mm" ColumnName="clearance_mm" />
+                <ScalarProperty Name="front_track_mm" ColumnName="front_track_mm" />
+                <ScalarProperty Name="rear_track_mm" ColumnName="rear_track_mm" />
+                <ScalarProperty Name="trunk_min_l" ColumnName="trunk_min_l" />
+                <ScalarProperty Name="trunk_max_l" ColumnName="trunk_max_l" />
+                <ScalarProperty Name="fuel_tank_l" ColumnName="fuel_tank_l" />
+                <ScalarProperty Name="curb_weight_kg" ColumnName="curb_weight_kg" />
+                <ScalarProperty Name="gross_weight_kg" ColumnName="gross_weight_kg" />
+                <ScalarProperty Name="front_suspension" ColumnName="front_suspension" />
+                <ScalarProperty Name="rear_suspension" ColumnName="rear_suspension" />
+                <ScalarProperty Name="front_brakes" ColumnName="front_brakes" />
+                <ScalarProperty Name="rear_brakes" ColumnName="rear_brakes" />
+                <ScalarProperty Name="tire_size" ColumnName="tire_size" />
+                <ScalarProperty Name="wheel_size" ColumnName="wheel_size" />
+                <ScalarProperty Name="production_years" ColumnName="production_years" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Clients">
+            <EntityTypeMapping TypeName="AutosalonProModel.Clients">
+              <MappingFragment StoreEntitySet="Clients">
+                <ScalarProperty Name="client_id" ColumnName="client_id" />
+                <ScalarProperty Name="client_type" ColumnName="client_type" />
+                <ScalarProperty Name="last_name" ColumnName="last_name" />
+                <ScalarProperty Name="first_name" ColumnName="first_name" />
+                <ScalarProperty Name="patronymic" ColumnName="patronymic" />
+                <ScalarProperty Name="passport_series" ColumnName="passport_series" />
+                <ScalarProperty Name="passport_number" ColumnName="passport_number" />
+                <ScalarProperty Name="company_name" ColumnName="company_name" />
+                <ScalarProperty Name="inn" ColumnName="inn" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="registration_date" ColumnName="registration_date" />
+                <ScalarProperty Name="status" ColumnName="status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Countries">
+            <EntityTypeMapping TypeName="AutosalonProModel.Countries">
+              <MappingFragment StoreEntitySet="Countries">
+                <ScalarProperty Name="country_id" ColumnName="country_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DealAccessories">
+            <EntityTypeMapping TypeName="AutosalonProModel.DealAccessories">
+              <MappingFragment StoreEntitySet="DealAccessories">
+                <ScalarProperty Name="deal_id" ColumnName="deal_id" />
+                <ScalarProperty Name="accessory_id" ColumnName="accessory_id" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+                <ScalarProperty Name="total_price" ColumnName="total_price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DealItems">
+            <EntityTypeMapping TypeName="AutosalonProModel.DealItems">
+              <MappingFragment StoreEntitySet="DealItems">
+                <ScalarProperty Name="deal_id" ColumnName="deal_id" />
+                <ScalarProperty Name="vehicle_id" ColumnName="vehicle_id" />
+                <ScalarProperty Name="price" ColumnName="price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Deals">
+            <EntityTypeMapping TypeName="AutosalonProModel.Deals">
+              <MappingFragment StoreEntitySet="Deals">
+                <ScalarProperty Name="deal_id" ColumnName="deal_id" />
+                <ScalarProperty Name="client_id" ColumnName="client_id" />
+                <ScalarProperty Name="staff_id" ColumnName="staff_id" />
+                <ScalarProperty Name="deal_date" ColumnName="deal_date" />
+                <ScalarProperty Name="total_amount" ColumnName="total_amount" />
+                <ScalarProperty Name="payment_type" ColumnName="payment_type" />
+                <ScalarProperty Name="deal_status" ColumnName="deal_status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Deliveries">
+            <EntityTypeMapping TypeName="AutosalonProModel.Deliveries">
+              <MappingFragment StoreEntitySet="Deliveries">
+                <ScalarProperty Name="delivery_id" ColumnName="delivery_id" />
+                <ScalarProperty Name="supplier_id" ColumnName="supplier_id" />
+                <ScalarProperty Name="delivery_date" ColumnName="delivery_date" />
+                <ScalarProperty Name="invoice_number" ColumnName="invoice_number" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Departments">
+            <EntityTypeMapping TypeName="AutosalonProModel.Departments">
+              <MappingFragment StoreEntitySet="Departments">
+                <ScalarProperty Name="department_id" ColumnName="department_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Images">
+            <EntityTypeMapping TypeName="AutosalonProModel.Images">
+              <MappingFragment StoreEntitySet="Images">
+                <ScalarProperty Name="image_id" ColumnName="image_id" />
+                <ScalarProperty Name="vehicle_id" ColumnName="vehicle_id" />
+                <ScalarProperty Name="url" ColumnName="url" />
+                <ScalarProperty Name="is_main" ColumnName="is_main" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Interactions">
+            <EntityTypeMapping TypeName="AutosalonProModel.Interactions">
+              <MappingFragment StoreEntitySet="Interactions">
+                <ScalarProperty Name="interaction_id" ColumnName="interaction_id" />
+                <ScalarProperty Name="client_id" ColumnName="client_id" />
+                <ScalarProperty Name="staff_id" ColumnName="staff_id" />
+                <ScalarProperty Name="interaction_date" ColumnName="interaction_date" />
+                <ScalarProperty Name="interaction_type" ColumnName="interaction_type" />
+                <ScalarProperty Name="notes" ColumnName="notes" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Manufacturers">
+            <EntityTypeMapping TypeName="AutosalonProModel.Manufacturers">
+              <MappingFragment StoreEntitySet="Manufacturers">
+                <ScalarProperty Name="manufacturer_id" ColumnName="manufacturer_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="country_id" ColumnName="country_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roles">
+            <EntityTypeMapping TypeName="AutosalonProModel.Roles">
+              <MappingFragment StoreEntitySet="Roles">
+                <ScalarProperty Name="role_id" ColumnName="role_id" />
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ServiceOrders">
+            <EntityTypeMapping TypeName="AutosalonProModel.ServiceOrders">
+              <MappingFragment StoreEntitySet="ServiceOrders">
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+                <ScalarProperty Name="vehicle_id" ColumnName="vehicle_id" />
+                <ScalarProperty Name="client_id" ColumnName="client_id" />
+                <ScalarProperty Name="staff_id" ColumnName="staff_id" />
+                <ScalarProperty Name="order_date" ColumnName="order_date" />
+                <ScalarProperty Name="completion_date" ColumnName="completion_date" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="total_cost" ColumnName="total_cost" />
+                <ScalarProperty Name="status" ColumnName="status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Staff">
+            <EntityTypeMapping TypeName="AutosalonProModel.Staff">
+              <MappingFragment StoreEntitySet="Staff">
+                <ScalarProperty Name="staff_id" ColumnName="staff_id" />
+                <ScalarProperty Name="department_id" ColumnName="department_id" />
+                <ScalarProperty Name="last_name" ColumnName="last_name" />
+                <ScalarProperty Name="first_name" ColumnName="first_name" />
+                <ScalarProperty Name="patronymic" ColumnName="patronymic" />
+                <ScalarProperty Name="position" ColumnName="position" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="hire_date" ColumnName="hire_date" />
+                <ScalarProperty Name="salary" ColumnName="salary" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="role_id" ColumnName="role_id" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="password_plain" ColumnName="password_plain" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Suppliers">
+            <EntityTypeMapping TypeName="AutosalonProModel.Suppliers">
+              <MappingFragment StoreEntitySet="Suppliers">
+                <ScalarProperty Name="supplier_id" ColumnName="supplier_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="contact_info" ColumnName="contact_info" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TestDrives">
+            <EntityTypeMapping TypeName="AutosalonProModel.TestDrives">
+              <MappingFragment StoreEntitySet="TestDrives">
+                <ScalarProperty Name="test_drive_id" ColumnName="test_drive_id" />
+                <ScalarProperty Name="client_id" ColumnName="client_id" />
+                <ScalarProperty Name="vehicle_id" ColumnName="vehicle_id" />
+                <ScalarProperty Name="staff_id" ColumnName="staff_id" />
+                <ScalarProperty Name="start_time" ColumnName="start_time" />
+                <ScalarProperty Name="end_time" ColumnName="end_time" />
+                <ScalarProperty Name="feedback" ColumnName="feedback" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TradeIns">
+            <EntityTypeMapping TypeName="AutosalonProModel.TradeIns">
+              <MappingFragment StoreEntitySet="TradeIns">
+                <ScalarProperty Name="trade_in_id" ColumnName="trade_in_id" />
+                <ScalarProperty Name="deal_id" ColumnName="deal_id" />
+                <ScalarProperty Name="vehicle_brand" ColumnName="vehicle_brand" />
+                <ScalarProperty Name="vehicle_model" ColumnName="vehicle_model" />
+                <ScalarProperty Name="vehicle_year" ColumnName="vehicle_year" />
+                <ScalarProperty Name="vehicle_vin" ColumnName="vehicle_vin" />
+                <ScalarProperty Name="appraised_value" ColumnName="appraised_value" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Trims">
+            <EntityTypeMapping TypeName="AutosalonProModel.Trims">
+              <MappingFragment StoreEntitySet="Trims">
+                <ScalarProperty Name="trim_id" ColumnName="trim_id" />
+                <ScalarProperty Name="model_id" ColumnName="model_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="engine_type" ColumnName="engine_type" />
+                <ScalarProperty Name="engine_volume" ColumnName="engine_volume" />
+                <ScalarProperty Name="transmission" ColumnName="transmission" />
+                <ScalarProperty Name="drive_type" ColumnName="drive_type" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="engine_power_hp" ColumnName="engine_power_hp" />
+                <ScalarProperty Name="engine_power_kw" ColumnName="engine_power_kw" />
+                <ScalarProperty Name="engine_torque_nm" ColumnName="engine_torque_nm" />
+                <ScalarProperty Name="torque_rpm" ColumnName="torque_rpm" />
+                <ScalarProperty Name="engine_cylinders" ColumnName="engine_cylinders" />
+                <ScalarProperty Name="engine_valves" ColumnName="engine_valves" />
+                <ScalarProperty Name="engine_cylinder_layout" ColumnName="engine_cylinder_layout" />
+                <ScalarProperty Name="engine_fuel_system" ColumnName="engine_fuel_system" />
+                <ScalarProperty Name="engine_compression_ratio" ColumnName="engine_compression_ratio" />
+                <ScalarProperty Name="engine_bore_stroke" ColumnName="engine_bore_stroke" />
+                <ScalarProperty Name="engine_code" ColumnName="engine_code" />
+                <ScalarProperty Name="engine_timing" ColumnName="engine_timing" />
+                <ScalarProperty Name="engine_aspiration" ColumnName="engine_aspiration" />
+                <ScalarProperty Name="engine_placement" ColumnName="engine_placement" />
+                <ScalarProperty Name="fuel_grade" ColumnName="fuel_grade" />
+                <ScalarProperty Name="eco_class" ColumnName="eco_class" />
+                <ScalarProperty Name="co2_emissions" ColumnName="co2_emissions" />
+                <ScalarProperty Name="max_speed_kmh" ColumnName="max_speed_kmh" />
+                <ScalarProperty Name="acceleration_0_100" ColumnName="acceleration_0_100" />
+                <ScalarProperty Name="fuel_city_l" ColumnName="fuel_city_l" />
+                <ScalarProperty Name="fuel_highway_l" ColumnName="fuel_highway_l" />
+                <ScalarProperty Name="fuel_combined_l" ColumnName="fuel_combined_l" />
+                <ScalarProperty Name="transmission_gears" ColumnName="transmission_gears" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Vehicles">
+            <EntityTypeMapping TypeName="AutosalonProModel.Vehicles">
+              <MappingFragment StoreEntitySet="Vehicles">
+                <ScalarProperty Name="image_path" ColumnName="image_path" />
+                <ScalarProperty Name="sale_price" ColumnName="sale_price" />
+                <ScalarProperty Name="vehicle_id" ColumnName="vehicle_id" />
+                <ScalarProperty Name="vin" ColumnName="vin" />
+                <ScalarProperty Name="trim_id" ColumnName="trim_id" />
+                <ScalarProperty Name="color" ColumnName="color" />
+                <ScalarProperty Name="production_year" ColumnName="production_year" />
+                <ScalarProperty Name="mileage" ColumnName="mileage" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="arrival_date" ColumnName="arrival_date" />
+                <ScalarProperty Name="purchase_price" ColumnName="purchase_price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="DeliveryItems" TypeName="AutosalonProModel.DeliveryItems" StoreEntitySet="DeliveryItems">
+            <EndProperty Name="Deliveries">
+              <ScalarProperty Name="delivery_id" ColumnName="delivery_id" />
+            </EndProperty>
+            <EndProperty Name="Vehicles">
+              <ScalarProperty Name="vehicle_id" ColumnName="vehicle_id" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

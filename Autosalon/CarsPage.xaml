@@ -1,0 +1,201 @@
+﻿<Page x:Class="Autosalon.CarsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="900" d:DesignWidth="1400"
+      Title="Автомобили в наличии"
+      Background="#F5F5F5">
+
+    <Page.Resources>
+        <Style x:Key="AccentButton" TargetType="Button">
+            <Setter Property="Background" Value="#6BA4A4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="20,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="3">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#558C8C"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" Padding="20,10" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="1" Text="Автосалон Япошка" 
+                           FontSize="32" FontFamily="Segoe UI Light" 
+                           HorizontalAlignment="Left" FontWeight="Bold" VerticalAlignment="Center" Foreground="DarkRed"/>
+
+                <Button x:Name="BtnAddCar" Grid.Column="2" Content="+ Добавить авто"
+                        Click="BtnAddCar_Click"
+                        Style="{StaticResource AccentButton}"
+                        Height="36" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="#F5F5F5" Padding="20,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="200"/>
+                </Grid.ColumnDefinitions>
+                <ComboBox x:Name="ComboBrand" Grid.Column="0" Height="30" VerticalContentAlignment="Center"
+                          SelectionChanged="ComboBrand_SelectionChanged"/>
+                <TextBox x:Name="TBoxSearch" Grid.Column="1" Height="30" Margin="20,0" 
+                         VerticalContentAlignment="Center" Padding="5,0"
+                         TextChanged="TBoxSearch_TextChanged" BorderBrush="#6BA4A4" BorderThickness="1"/>
+                <ComboBox x:Name="ComboSort" Grid.Column="2" Height="30" VerticalContentAlignment="Center"
+                          SelectionChanged="ComboSort_SelectionChanged">
+                    <ComboBoxItem Content="Сортировка: по умолчанию" IsSelected="True"/>
+                    <ComboBoxItem Content="Сначала дешевле"/>
+                    <ComboBoxItem Content="Сначала дороже"/>
+                </ComboBox>
+            </Grid>
+        </Border>
+
+        <!-- Плитка машин -->
+        <ListView x:Name="CarsListView" Grid.Row="2" Margin="20,0,20,20"
+                  Background="Transparent" BorderThickness="0"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  MouseDoubleClick="CarsListView_MouseDoubleClick">
+            <ListView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
+                </ItemsPanelTemplate>
+            </ListView.ItemsPanel>
+
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Margin" Value="8"/>
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListViewItem">
+                                <Border Background="White" CornerRadius="8"
+                                        BorderBrush="#E0E0E0" BorderThickness="1"
+                                        Width="320" Height="390">
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#000" Opacity="0.08" BlurRadius="10" ShadowDepth="2"/>
+                                    </Border.Effect>
+                                    <ContentPresenter/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="BorderBrush" Value="#6BA4A4"/>
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="BorderBrush" Value="#6BA4A4"/>
+                                        <Setter Property="BorderThickness" Value="2"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ListView.ItemContainerStyle>
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="170"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Фото -->
+                        <Border Grid.Row="0" Background="#F0F0F0" CornerRadius="8,8,0,0">
+                            <Border.Clip>
+                                <RectangleGeometry RadiusX="8" RadiusY="8" Rect="0,0,320,170"/>
+                            </Border.Clip>
+                            <Grid>
+                                <Image Source="{Binding ImageUrl}"/>
+
+                                <!-- Бейджик статуса поверх фото -->
+                                <Border Background="{Binding StatusColor}" CornerRadius="4" 
+                                        HorizontalAlignment="Left" VerticalAlignment="Top" 
+                                        Margin="10" Padding="8,4">
+                                    <TextBlock Text="{Binding StatusText}" Foreground="White" FontSize="11" FontWeight="Bold"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- Инфо -->
+                        <StackPanel Grid.Row="1" Margin="15">
+                            <!-- Название -->
+                            <TextBlock FontSize="16" FontWeight="Bold" TextWrapping="Wrap">
+                                <Run Text="{Binding BrandName}"/><Run Text=" "/><Run Text="{Binding ModelName}"/>
+                            </TextBlock>
+
+                            <!-- Кузов и Год -->
+                            <TextBlock Foreground="#666" Margin="0,3,0,0">
+                                <Run Text="{Binding BodyType}"/><Run Text=" • "/><Run Text="{Binding ProductionYear}"/><Run Text=" г."/>
+                            </TextBlock>
+
+                            <!-- Характеристики (Двигатель, КПП, Пробег) -->
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <TextBlock Text="{Binding EngineInfo}" Foreground="#555" FontSize="12"/>
+                                <TextBlock Text=" | " Foreground="#CCC" FontSize="12"/>
+                                <TextBlock Text="{Binding TransmissionInfo}" Foreground="#555" FontSize="12"/>
+                                <TextBlock Text=" | " Foreground="#CCC" FontSize="12"/>
+                                <TextBlock Text="{Binding Mileage, StringFormat={}{0} км}" Foreground="#555" FontSize="12"/>
+                            </StackPanel>
+
+                            <!-- Цвет -->
+                            <TextBlock Margin="0,5,0,0" Foreground="#777" FontSize="12">
+                                <Run Text="Цвет: "/><Run Text="{Binding Color}"/>
+                            </TextBlock>
+
+                            <!-- Цена и кнопки -->
+                            <Grid Margin="0,15,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="{Binding Price, StringFormat={}{0:N0} ₽}" 
+                                           FontSize="20" FontWeight="Bold" Foreground="{StaticResource SuccessColor}" 
+                                           VerticalAlignment="Center"/>
+
+                                <!-- Кнопки админа -->
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Visibility="{Binding IsAdminVisibility}">
+                                    <Button Content="✏️" Click="BtnEditCar_Click" Tag="{Binding VehicleId}" Background="Transparent" BorderThickness="0" Cursor="Hand" ToolTip="Редактировать"/>
+                                    <Button Content="❌" Click="BtnDeleteCar_Click" Tag="{Binding VehicleId}" Background="Transparent" BorderThickness="0" Cursor="Hand" Margin="5,0,0,0" ToolTip="Удалить"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>
